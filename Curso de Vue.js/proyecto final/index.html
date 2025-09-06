@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>To-Do List con Vue</title>
+  <script src="https://cdn.jsdelivr.net/npm/vue@2"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background: #f5f5f5;
+    }
+    .container {
+      max-width: 400px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    h2 {
+      text-align: center;
+    }
+    input {
+      width: 75%;
+      padding: 8px;
+    }
+    button {
+      padding: 8px 12px;
+      margin-left: 5px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid #ddd;
+    }
+    li.completed {
+      text-decoration: line-through;
+      color: gray;
+    }
+    .stats {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="container">
+    <h2>✅ Lista de Tareas</h2>
+    <input v-model="newTask" placeholder="Escribe una tarea..." @keyup.enter="addTask">
+    <button @click="addTask">Agregar</button>
+    
+    <ul>
+      <li v-for="(task, index) in tasks" :key="index" :class="{ completed: task.completed }">
+        <span @click="toggleTask(index)">
+          {{ task.text }}
+        </span>
+        <button @click="deleteTask(index)">❌</button>
+      </li>
+    </ul>
+
+    <div class="stats">
+      Completadas: {{ completedCount }} | Pendientes: {{ pendingCount }}
+    </div>
+  </div>
+
+  <script>
+    new Vue({
+      el: '#app',
+      data: {
+        newTask: '',
+        tasks: JSON.parse(localStorage.getItem('tasks')) || []
+      },
+      computed: {
+        completedCount() {
+          return this.tasks.filter(task => task.completed).length;
+        },
+        pendingCount() {
+          return this.tasks.filter(task => !task.completed).length;
+        }
+      },
+      watch: {
+        tasks: {
+          handler(newTasks) {
+            localStorage.setItem('tasks', JSON.stringify(newTasks));
+          },
+          deep: true
+        }
+      },
+      methods: {
+        addTask() {
+          if (this.newTask.trim() !== '') {
+            this.tasks.push({ text: this.newTask, completed: false });
+            this.newTask = '';
+          }
+        },
+        toggleTask(index) {
+          this.tasks[index].completed = !this.tasks[index].completed;
+        },
+        deleteTask(index) {
+          this.tasks.splice(index, 1);
+        }
+      }
+    });
+  </script>
+</body>
+</html>

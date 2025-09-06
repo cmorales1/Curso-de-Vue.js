@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Vue Computed vs Methods</title>
+  <script src="https://unpkg.com/vue@2"></script>
+</head>
+<body>
+  <div id="app">
+    <h2>Ejemplo: Computed vs Methods</h2>
+
+    <!-- Campo de entrada -->
+    <input v-model="nombre" placeholder="Escribe tu nombre" />
+
+    <p><strong>Mensaje original:</strong> "{{ nombre }}"</p>
+
+    <!-- Usando propiedad computada -->
+    <p><strong>Con Computed:</strong> "{{ mensajeBienvenida }}"</p>
+
+    <!-- Usando metodo -->
+    <p><strong>Con Method:</strong> "{{ mensajeBienvenidaMetodo() }}"</p>
+  </div>
+
+  <script>
+    var vm = new Vue({
+      el: '#app',
+      data: {
+        nombre: ''
+      },
+      computed: {
+        // Computed"
+        mensajeBienvenida: function () {
+          console.log("Recalculando propiedad computada...");
+          return this.nombre
+            ? "Bienvenido, " + this.nombre + "!"
+            : "Bienvenido, invitado!";
+        }
+      },
+      methods: {
+        // Metodo: se ejecuta en cada render
+        mensajeBienvenidaMetodo: function () {
+          console.log("Ejecutando método...");
+          return this.nombre
+            ? "Bienvenido, " + this.nombre + "!"
+            : "Bienvenido, invitado!";
+        }
+      }
+    });
+  </script>
+</body>
+</html>
